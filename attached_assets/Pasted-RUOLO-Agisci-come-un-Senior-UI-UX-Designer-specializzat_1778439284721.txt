@@ -1,0 +1,38 @@
+RUOLO: Agisci come un Senior UI/UX Designer specializzato in siti di consulenza direzionale.
+OBIETTIVO: Eleva l'estetica e l'efficacia del sito attuale per renderlo "Premium" e irresistibile per un CEO (Gianpietro).
+
+1. REFINEMENT DEL COPY (StoryBrand Framework):
+
+Rivedi i testi per assicurarti che Gianpietro sia l'eroe e io sia la guida.
+
+Invece di elenchi tecnici, usa frasi che evocano benefici concreti.
+
+Esempio: Invece di "Ottimizzazione processi", usa "Libera il tempo dei tuoi ingegneri per l'innovazione, non per la burocrazia".
+
+Assicurati che il tono sia autorevole ma profondamente umano (Industria 5.0).
+
+2. UI & VISUAL POLISH (Premium Look):
+
+Bento Grid: Trasforma la sezione "Pilastri del Valore" o "Metodo" in una Bento Grid (griglia asimmetrica moderna) con angoli leggermente arrotondati e bordi sottili color oro opaco.
+
+Micro-interazioni: Implementa effetti hover delicati sui bottoni (es. un leggero bagliore o un cambio di tonalità dell'oro).
+
+Glassmorphism: Applica un leggero effetto "sfocatura vetro" (backdrop-filter: blur) all'header sticky quando si scorre la pagina.
+
+Tipografia: Aumenta l'interlinea (leading) per migliorare la leggibilità e dai più "respiro" (padding) tra le sezioni.
+
+3. FIDUCIA E CONVERSIONE:
+
+Social Proof Alternativa: Poiché non usiamo loghi, crea un blocco "Visione Territoriale" con una citazione potente sull'eccellenza del Friuli Venezia Giulia e della manifattura italiana, per creare un legame immediato con Gianpietro.
+
+Form Optimization: Rendi il form di contatto più elegante. Usa campi "minimal" (solo linea sotto invece di box chiusi) che si illuminano d'oro quando selezionati.
+
+CTA Contextual: Aggiungi una piccola frase rassicurante sotto il tasto invio del form: "Nessuna automazione invasiva. Riceverai una risposta personale da me entro 48 ore."
+
+4. DETTAGLI TECNICI:
+
+Implementa lo scroll-smooth per la navigazione interna.
+
+Assicurati che i contrasti di colore rispettino le norme di accessibilità WCAG (testo leggibile oro su navy).
+
+Ottimizza il caricamento delle immagini usando i componenti next/image.
