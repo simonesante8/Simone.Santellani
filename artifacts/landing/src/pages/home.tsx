@@ -155,7 +155,7 @@ export default function Home() {
                 <div className="aspect-square bg-muted overflow-hidden border border-border">
                    <img 
                     src={avatarImg} 
-                    alt="Marco Rossi" 
+                    alt="Simone Santellani" 
                     className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 400"><rect fill="%23e8e4db" width="400" height="400"/><circle cx="200" cy="150" r="70" fill="%233a4147"/><path d="M60,400 Q200,250 340,400 Z" fill="%233a4147"/></svg>';

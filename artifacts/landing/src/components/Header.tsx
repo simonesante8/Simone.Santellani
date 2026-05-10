@@ -14,7 +14,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="font-serif text-lg font-semibold tracking-tight hover:text-primary transition-colors">
-          Marco Rossi <span className="text-muted-foreground font-sans text-sm font-normal hidden md:inline ml-2">| Ethical AI Project Manager</span>
+          Simone Santellani <span className="text-muted-foreground font-sans text-sm font-normal hidden md:inline ml-2">| Ethical AI Project Manager</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8">
           <button onClick={() => scrollTo('visione')} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-visione">Visione</button>

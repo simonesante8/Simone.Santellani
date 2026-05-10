@@ -7,12 +7,12 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="flex flex-col items-center md:items-start gap-2">
           <Link href="/" className="font-serif text-xl font-bold tracking-tight text-white">
-            Marco Rossi
+            Simone Santellani
           </Link>
           <p className="text-sm text-muted-foreground">Ethical AI Project Manager</p>
         </div>
         <div className="text-sm text-muted-foreground text-center md:text-right">
-          &copy; {year} Marco Rossi. Tutti i diritti riservati. <br className="md:hidden" />
+          &copy; {year} Simone Santellani. Tutti i diritti riservati. <br className="md:hidden" />
           <a href="#" className="underline hover:text-white transition-colors ml-0 md:ml-4" data-testid="link-linkedin">LinkedIn</a>
         </div>
       </div>
