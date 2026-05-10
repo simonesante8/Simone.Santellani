@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: contact
+    description: Contact form operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact request
+      description: Submits a contact request from a potential lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Contact request submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactRequest"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +60,57 @@ components:
           type: string
       required:
         - status
-
+    ContactInput:
+      type: object
+      required:
+        - full_name
+        - email
+        - company_name
+        - message
+      properties:
+        full_name:
+          type: string
+          minLength: 3
+          description: Nome e Cognome
+        email:
+          type: string
+          format: email
+          description: Indirizzo email
+        company_name:
+          type: string
+          minLength: 1
+          description: Nome dell'azienda
+        message:
+          type: string
+          minLength: 10
+          description: Messaggio o sfida attuale
+    ContactRequest:
+      type: object
+      required:
+        - id
+        - full_name
+        - email
+        - company_name
+        - message
+        - submitted_at
+      properties:
+        id:
+          type: integer
+        full_name:
+          type: string
+        email:
+          type: string
+        company_name:
+          type: string
+        message:
+          type: string
+        submitted_at:
+          type: string
+          format: date-time
+    ApiError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

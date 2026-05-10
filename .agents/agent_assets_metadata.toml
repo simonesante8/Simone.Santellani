@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "PprJ1YV2o6Yalwo5OvEK0"
+uri = "file://artifacts/landing/src/assets/avatar.png"
+type = "image"
+title = "abstract professional portrait"
+
+[[generated]]
+id = "qhrp8BgD2DjNwcQ9oZXmh"
+uri = "file://artifacts/landing/src/assets/hero.png"
+type = "image"
+title = "human digital union graphic"

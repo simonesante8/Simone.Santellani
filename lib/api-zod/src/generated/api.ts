@@ -14,3 +14,24 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Submits a contact request from a potential lead
+ * @summary Submit contact request
+ */
+export const submitContactBodyFullNameMin = 3;
+
+export const submitContactBodyMessageMin = 10;
+
+export const SubmitContactBody = zod.object({
+  full_name: zod
+    .string()
+    .min(submitContactBodyFullNameMin)
+    .describe("Nome e Cognome"),
+  email: zod.string().email().describe("Indirizzo email"),
+  company_name: zod.string().min(1).describe("Nome dell'azienda"),
+  message: zod
+    .string()
+    .min(submitContactBodyMessageMin)
+    .describe("Messaggio o sfida attuale"),
+});
