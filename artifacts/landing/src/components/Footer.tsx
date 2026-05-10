@@ -13,7 +13,7 @@ export function Footer() {
         </div>
         <div className="text-sm text-muted-foreground text-center md:text-right">
           &copy; {year} Simone Santellani. Tutti i diritti riservati. <br className="md:hidden" />
-          <a href="#" className="underline hover:text-white transition-colors ml-0 md:ml-4" data-testid="link-linkedin">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/simone-santellani" target="_blank" rel="noopener noreferrer" className="underline hover:text-white transition-colors ml-0 md:ml-4" data-testid="link-linkedin">LinkedIn</a>
         </div>
       </div>
     </footer>

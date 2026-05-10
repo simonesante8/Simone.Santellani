@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import heroImg from "@/assets/hero.png";
-import avatarImg from "@/assets/avatar.png";
+import avatarImg from "@/assets/simone.jpg";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -117,39 +117,6 @@ export default function Home() {
                 </motion.div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* VISIONE TERRITORIALE */}
-        <section id="visione-territoriale" className="py-28 md:py-32 bg-foreground text-background">
-          <div className="container mx-auto px-4 md:px-8">
-            <motion.div 
-              initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-              className="max-w-4xl mx-auto text-center"
-            >
-              <span className="text-sm font-sans uppercase tracking-widest text-primary mb-6 block">Radicato nel territorio</span>
-              <p className="text-3xl md:text-4xl font-serif leading-relaxed mb-12">
-                "Il Friuli Venezia Giulia è terra di fare. Di imprenditori che hanno costruito eccellenze mondiali con le loro mani. La mia missione è portare l'intelligenza artificiale in queste fabbriche, rispettandone l'anima."
-              </p>
-              <div className="text-primary/80 font-serif italic text-xl mb-16">— Simone Santellani</div>
-              
-              <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4 border-t border-muted/20 pt-12">
-                <div className="text-center flex-1">
-                  <div className="text-xl font-serif mb-2 text-white">PMI Manifatturiere</div>
-                  <div className="text-sm text-muted-foreground uppercase tracking-widest">Cuore dell'export italiano</div>
-                </div>
-                <div className="hidden md:block w-px h-16 bg-muted/20"></div>
-                <div className="text-center flex-1">
-                  <div className="text-xl font-serif mb-2 text-white">Industria 5.0</div>
-                  <div className="text-sm text-muted-foreground uppercase tracking-widest">Il futuro è già qui</div>
-                </div>
-                <div className="hidden md:block w-px h-16 bg-muted/20"></div>
-                <div className="text-center flex-1">
-                  <div className="text-xl font-serif mb-2 text-white">Human-in-the-Loop</div>
-                  <div className="text-sm text-muted-foreground uppercase tracking-widest">La mia promessa a te</div>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </section>
 
