@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import heroImg from "@/assets/hero.png";
-import avatarImg from "@/assets/simone.jpg";
+import heroImg from "@/assets/simone.jpg";
+import portraitImg from "@/assets/portrait.png";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -57,16 +57,12 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative hidden lg:block"
               >
-                <div className="aspect-[4/3] bg-muted relative overflow-hidden border border-border">
+                <div className="aspect-[3/4] relative overflow-hidden border border-border group">
                   <img 
                     src={heroImg} 
-                    alt="Human and Digital Union" 
-                    className="object-cover w-full h-full mix-blend-multiply opacity-90"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 600"><rect fill="%23f0ece6" width="800" height="600"/><path d="M400,100 L700,500 L100,500 Z" fill="none" stroke="%233a4147" stroke-width="4"/><circle cx="400" cy="360" r="100" fill="%23cf752c" fill-opacity="0.8"/></svg>';
-                    }}
+                    alt="Simone Santellani" 
+                    className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-background/20 to-transparent"></div>
                 </div>
               </motion.div>
             </div>
@@ -162,15 +158,12 @@ export default function Home() {
                 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
                 className="lg:col-span-5"
               >
-                <div className="aspect-[3/4] bg-muted overflow-hidden border-[1.5px] border-amber-200/40 rounded-2xl shadow-xl">
-                   <img 
-                    src={avatarImg} 
+                <div className="aspect-[3/4] overflow-hidden border-[1.5px] border-amber-200/40 rounded-2xl shadow-xl bg-[#2a2a28] group flex items-end justify-center">
+                  <img 
+                    src={portraitImg} 
                     alt="Simone Santellani" 
-                    className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-full object-contain object-bottom grayscale group-hover:grayscale-0 transition-all duration-700"
                     loading="lazy"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 400"><rect fill="%23e8e4db" width="400" height="400"/><circle cx="200" cy="150" r="70" fill="%233a4147"/><path d="M60,400 Q200,250 340,400 Z" fill="%233a4147"/></svg>';
-                    }}
                   />
                 </div>
               </motion.div>
