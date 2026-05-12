@@ -11,7 +11,7 @@ export default function Grazie() {
       <main className="flex-1 flex items-center justify-center py-24">
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <div className="w-16 h-16 bg-primary/10 flex items-center justify-center rounded-full mx-auto mb-8 text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
           
           <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-6" data-testid="grazie-title">

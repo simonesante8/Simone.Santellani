@@ -78,7 +78,7 @@ export default function Home() {
             >
               <h2 className="text-sm font-sans uppercase tracking-widest text-primary mb-6">La Sfida</h2>
               <p className="text-3xl md:text-4xl font-serif leading-relaxed mb-8">
-                "Hai costruito qualcosa di straordinario. I tuoi ingegneri conoscono ogni macchina, ogni processo, ogni cliente. L'AI non dovrebbe mettere a rischio questo patrimonio. Dovrebbe liberare i tuoi migliori talenti dalla burocrazia, per dare loro più tempo per innovare. Questo è la mia missione."
+                "Hai costruito qualcosa di straordinario. I tuoi ingegneri conoscono ogni macchina, ogni processo, ogni cliente. L'AI non dovrebbe mettere a rischio questo patrimonio. Dovrebbe liberare i tuoi migliori talenti dalla burocrazia, per dare loro più tempo per innovare. Questa è la mia missione."
               </p>
             </motion.div>
           </div>
