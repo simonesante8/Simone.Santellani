@@ -78,7 +78,7 @@ export default function Home() {
             >
               <h2 className="text-sm font-sans uppercase tracking-widest text-primary mb-6">La Sfida</h2>
               <p className="text-3xl md:text-4xl font-serif leading-relaxed mb-8">
-                "Hai costruito qualcosa di straordinario. I tuoi ingegneri conoscono ogni macchina, ogni processo, ogni cliente. L'AI non dovrebbe mettere a rischio questo patrimonio. Dovrebbe liberare i tuoi migliori talenti dalla burocrazia, per dare loro più tempo per innovare. Questo è il mio mandato."
+                "Hai costruito qualcosa di straordinario. I tuoi ingegneri conoscono ogni macchina, ogni processo, ogni cliente. L'AI non dovrebbe mettere a rischio questo patrimonio. Dovrebbe liberare i tuoi migliori talenti dalla burocrazia, per dare loro più tempo per innovare. Questo è la mia missione."
               </p>
             </motion.div>
           </div>
@@ -176,10 +176,10 @@ export default function Home() {
                   "Credo in un'innovazione che non corre da sola, ma cammina insieme alle persone."
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Sto portando a termine il mio percorso in Ingegneria Gestionale, perfezionando una specializzazione dedicata alla nuova frontiera della gestione d'impresa: l'Intelligenza Artificiale nel Project Management.
+                  Sto portando a termine il mio percorso in <strong className="font-semibold text-primary">Ingegneria Gestionale</strong>, perfezionando una specializzazione dedicata alla nuova frontiera della gestione d'impresa: l'Intelligenza Artificiale nel <strong className="font-semibold text-primary">Project Management</strong>.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed mt-6">
-                  Cresciuto in Friuli Venezia Giulia tra le eccellenze manifatturiere, ho scelto di focalizzare la mia ricerca sull'etica dell'AI, per garantire che la trasformazione digitale non sia un'imposizione tecnologica, ma un'evoluzione consapevole. Unisco la metodologia ingegneristica alla governance etica, per proteggere il valore umano e l'anima delle aziende del nostro territorio mentre le guido verso l'efficienza del futuro.
+                  Cresciuto in Friuli Venezia Giulia tra le eccellenze manifatturiere, ho scelto di focalizzare la mia ricerca sull'<strong className="font-semibold text-primary">Etica dell'AI</strong>, per garantire che la trasformazione digitale non sia un'imposizione tecnologica, ma un'evoluzione consapevole. Unisco la metodologia ingegneristica alla governance etica, per proteggere il valore umano e l'anima delle aziende del nostro territorio mentre le guido verso l'efficienza del futuro.
                 </p>
               </motion.div>
             </div>
