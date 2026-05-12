@@ -21,8 +21,6 @@ export const HealthCheckResponse = zod.object({
  */
 export const submitContactBodyFullNameMin = 3;
 
-export const submitContactBodyMessageMin = 10;
-
 export const SubmitContactBody = zod.object({
   full_name: zod
     .string()
@@ -30,8 +28,5 @@ export const SubmitContactBody = zod.object({
     .describe("Nome e Cognome"),
   email: zod.string().email().describe("Indirizzo email"),
   company_name: zod.string().min(1).describe("Nome dell'azienda"),
-  message: zod
-    .string()
-    .min(submitContactBodyMessageMin)
-    .describe("Messaggio o sfida attuale"),
+  message: zod.string().optional().describe("Messaggio o sfida attuale"),
 });

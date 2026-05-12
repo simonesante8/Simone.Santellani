@@ -66,7 +66,6 @@ components:
         - full_name
         - email
         - company_name
-        - message
       properties:
         full_name:
           type: string
@@ -82,7 +81,6 @@ components:
           description: Nome dell'azienda
         message:
           type: string
-          minLength: 10
           description: Messaggio o sfida attuale
     ContactRequest:
       type: object

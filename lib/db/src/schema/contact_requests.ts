@@ -7,7 +7,7 @@ export const contactRequestsTable = pgTable("contact_requests", {
   full_name: text("full_name").notNull(),
   email: text("email").notNull(),
   company_name: text("company_name").notNull(),
-  message: text("message").notNull(),
+  message: text("message"),
   submitted_at: timestamp("submitted_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

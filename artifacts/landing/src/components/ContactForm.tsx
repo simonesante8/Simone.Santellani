@@ -20,7 +20,7 @@ const formSchema = z.object({
   full_name: z.string().min(3, "Il nome deve avere almeno 3 caratteri"),
   email: z.string().email("Inserisci un'email valida"),
   company_name: z.string().min(1, "Inserisci il nome dell'azienda"),
-  message: z.string().min(10, "Il messaggio deve avere almeno 10 caratteri"),
+  message: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -115,7 +115,7 @@ export function ContactForm() {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">Messaggio (sfida attuale)</FormLabel>
+                <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">Messaggio</FormLabel>
                 <FormControl>
                   <Textarea 
                     placeholder="Raccontami cosa ti preoccupa o quale processo vorresti ottimizzare..." 

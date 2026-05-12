@@ -22,11 +22,8 @@ export interface ContactInput {
    * @minLength 1
    */
   company_name: string;
-  /**
-   * Messaggio o sfida attuale
-   * @minLength 10
-   */
-  message: string;
+  /** Messaggio o sfida attuale */
+  message?: string;
 }
 
 export interface ContactRequest {
