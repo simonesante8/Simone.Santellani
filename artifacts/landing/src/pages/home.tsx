@@ -173,13 +173,13 @@ export default function Home() {
               >
                 <h2 className="text-sm font-sans uppercase tracking-widest text-primary mb-6 block">Chi Sono</h2>
                 <p className="text-3xl md:text-4xl font-serif text-foreground mb-8 leading-snug">
-                  "Parlo la lingua della produzione. Comprendo la logica degli algoritmi."
-                </p>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                  Ho studiato come ottimizzare i sistemi produttivi (Laurea in Ingegneria Gestionale) e ho imparato a programmare i sistemi intelligenti che li governano. Sono cresciuto in Friuli Venezia Giulia, circondato dalle eccellenze manifatturiere che oggi voglio aiutare a evolvere.
+                  "Credo in un'innovazione che non corre da sola, ma cammina insieme alle persone."
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Il mio lavoro nasce dalla convinzione che la vera eccellenza del manifatturiero italiano risieda nelle persone. Unisco la mia formazione ingegneristica con una profonda competenza etica sull'Intelligenza Artificiale, per garantire che l'adozione tecnologica potenzi la tua azienda senza snaturarne l'anima.
+                  Sto portando a termine il mio percorso in Ingegneria Gestionale, perfezionando una specializzazione dedicata alla nuova frontiera della gestione d'impresa: l'Intelligenza Artificiale nel Project Management.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed mt-6">
+                  Cresciuto in Friuli Venezia Giulia tra le eccellenze manifatturiere, ho scelto di focalizzare la mia ricerca sull'etica dell'AI, per garantire che la trasformazione digitale non sia un'imposizione tecnologica, ma un'evoluzione consapevole. Unisco la metodologia ingegneristica alla governance etica, per proteggere il valore umano e l'anima delle aziende del nostro territorio mentre le guido verso l'efficienza del futuro.
                 </p>
               </motion.div>
             </div>
