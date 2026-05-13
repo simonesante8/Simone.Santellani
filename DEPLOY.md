@@ -1,64 +1,74 @@
-# Deployment Guide — Vercel via GitHub
-
-## Prerequisites
-- Account GitHub
-- Account Vercel (gratuito su vercel.com)
-- Database PostgreSQL cloud (consigliato: [Neon](https://neon.tech) — piano gratuito)
+# Deployment Guide
 
 ---
 
-## Passo 1 — Database
+## Opzione A — GitHub Pages (solo frontend, gratuito)
 
-1. Crea un database su [Neon](https://neon.tech) (o Supabase / Railway)
-2. Copia la **connection string** (`postgresql://...`)
-3. Esegui il file `db-setup.sql` nel query editor del tuo database per creare la tabella dei lead
+Il sito viene costruito automaticamente e pubblicato su GitHub Pages ad ogni `git push`.
 
----
-
-## Passo 2 — GitHub
-
-1. Crea un repository GitHub (privato o pubblico)
-2. Esegui questi comandi dalla tua macchina locale (o da Replit Shell):
+### Passo 1 — Crea il repository GitHub
 
 ```bash
 git remote add origin https://github.com/TUO_USERNAME/TUO_REPO.git
 git push -u origin main
 ```
 
+### Passo 2 — Abilita GitHub Pages
+
+1. Vai su **GitHub → Settings → Pages**
+2. In **Source** seleziona: `GitHub Actions`
+3. Salva
+
+### Passo 3 — Deploy automatico
+
+Al primo push il workflow (`.github/workflows/deploy.yml`) si avvia automaticamente:
+- Installa le dipendenze
+- Esegue il build Vite
+- Pubblica il risultato su GitHub Pages
+
+Il sito sarà disponibile su: `https://TUO_USERNAME.github.io/TUO_REPO/`
+
+> **Nota:** con GitHub Pages il form di contatto non funziona (richiede un backend).
+> Usa Vercel (Opzione B) per avere il form di contatto attivo.
+
+### Come funziona l'`index.html`
+
+L'`index.html` non va inserito manualmente nella root del progetto — viene **generato** dal build e caricato automaticamente su GitHub Pages dalla GitHub Action. È il file `artifacts/landing/dist/public/index.html` prodotto da Vite.
+
 ---
 
-## Passo 3 — Vercel
+## Opzione B — Vercel (frontend + backend, consigliato)
+
+Con Vercel il form di contatto funziona perché usa le Serverless Functions.
+
+### Passo 1 — Database
+
+1. Crea un database gratuito su [neon.tech](https://neon.tech)
+2. Esegui il contenuto di `db-setup.sql` nel query editor per creare la tabella
+
+### Passo 2 — Push su GitHub
+
+```bash
+git remote add origin https://github.com/TUO_USERNAME/TUO_REPO.git
+git push -u origin main
+```
+
+### Passo 3 — Importa su Vercel
 
 1. Vai su [vercel.com](https://vercel.com) → **Add New Project**
 2. Importa il repository GitHub
-3. Vercel rileverà automaticamente il file `vercel.json` — **non cambiare nulla**
-4. Nella sezione **Environment Variables**, aggiungi:
-
-| Nome | Valore |
-|------|--------|
-| `DATABASE_URL` | La connection string del tuo database (es. `postgresql://...`) |
-
-5. Clicca **Deploy**
-
----
-
-## Come funziona
+3. Aggiungi la variabile d'ambiente `DATABASE_URL` con la connection string di Neon
+4. Clicca **Deploy**
 
 | Componente | Come viene servito |
 |------------|--------------------|
 | Frontend (React/Vite) | Vercel CDN — build statica |
-| `POST /api/contact` | Vercel Serverless Function (`api/contact.ts`) |
-| `GET /api/healthz` | Vercel Serverless Function (`api/healthz.ts`) |
+| `POST /api/contact` | Vercel Serverless Function |
+| `GET /api/healthz` | Vercel Serverless Function |
 | Database | PostgreSQL cloud via `DATABASE_URL` |
-
----
-
-## Deploy automatico
-
-Ogni `git push` sul branch `main` trigghera automaticamente un nuovo deploy su Vercel.
 
 ---
 
 ## Variabili d'ambiente richieste
 
-Vedi `.env.example` per l'elenco completo.
+Vedi `.env.example`.
