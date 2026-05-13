@@ -1,7 +1,7 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useSubmitContact } from "@workspace/api-client-react";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ type FormValues = z.infer<typeof formSchema>;
 export function ContactForm() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const submitContact = useSubmitContact();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -40,22 +40,38 @@ export function ContactForm() {
     },
   });
 
-  function onSubmit(data: FormValues) {
-    submitContact.mutate(
-      { data },
-      {
-        onSuccess: () => {
-          setLocation("/grazie");
-        },
-        onError: () => {
-          toast({
-            title: "Errore",
-            description: "C'è stato un problema nell'invio della richiesta. Riprova più tardi.",
-            variant: "destructive",
-          });
-        },
+  async function onSubmit(data: FormValues) {
+    setIsSubmitting(true);
+    try {
+      const formspreeUrl = import.meta.env.VITE_FORMSPREE_URL;
+      if (!formspreeUrl) {
+        throw new Error("VITE_FORMSPREE_URL non configurato");
       }
-    );
+      const response = await fetch(formspreeUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: data.full_name,
+          email: data.email,
+          company: data.company_name,
+          message: data.message ?? "",
+        }),
+      });
+      if (!response.ok) throw new Error("Invio fallito");
+      setLocation("/grazie");
+    } catch {
+      toast({
+        title: "Errore",
+        description:
+          "C'è stato un problema nell'invio della richiesta. Riprova più tardi.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -95,7 +111,7 @@ export function ContactForm() {
               )}
             />
           </div>
-          
+
           <FormField
             control={form.control}
             name="company_name"
@@ -117,10 +133,10 @@ export function ContactForm() {
               <FormItem>
                 <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">Messaggio</FormLabel>
                 <FormControl>
-                  <Textarea 
-                    placeholder="Raccontami cosa ti preoccupa o quale processo vorresti ottimizzare..." 
-                    className="input-minimal min-h-[80px] resize-y pt-4" 
-                    {...field} 
+                  <Textarea
+                    placeholder="Raccontami cosa ti preoccupa o quale processo vorresti ottimizzare..."
+                    className="input-minimal min-h-[80px] resize-y pt-4"
+                    {...field}
                     data-testid="input-message"
                   />
                 </FormControl>
@@ -130,14 +146,14 @@ export function ContactForm() {
           />
 
           <div className="text-center pt-8">
-            <Button 
-              type="submit" 
-              size="lg" 
+            <Button
+              type="submit"
+              size="lg"
               className="w-full md:w-auto px-16 bg-primary text-primary-foreground font-medium h-14 text-lg btn-primary-glow"
-              disabled={submitContact.isPending}
+              disabled={isSubmitting}
               data-testid="btn-submit"
             >
-              {submitContact.isPending ? "Invio in corso..." : "Invia Richiesta"}
+              {isSubmitting ? "Invio in corso..." : "Invia Richiesta"}
             </Button>
             <p className="mt-6 text-sm text-muted-foreground">
               Nessuna automazione invasiva. Riceverai una risposta personale da me entro 48 ore.
